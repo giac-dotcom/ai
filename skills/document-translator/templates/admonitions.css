@@ -1,0 +1,22 @@
+/* Admonition boxes of the result document in HTML and EPUB (spec §10.3).
+   The five classes of the chapters; the label, translated, is the first child. */
+div.admonition {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border: 1px solid #999;
+  border-inline-start: 0.35em solid #999;
+  border-radius: 0.2em;
+  background: #f6f6f6;
+}
+div.admonition > div.admonition-title {
+  font-weight: bold;
+  margin-bottom: 0.3em;
+}
+div.admonition > :last-child { margin-bottom: 0; }
+div.admonition.note { border-inline-start-color: #3b73b9; background: #eef3fa; }
+div.admonition.tip { border-inline-start-color: #2e8b57; background: #edf7f1; }
+div.admonition.important { border-inline-start-color: #7d4cb5; background: #f3eefa; }
+div.admonition.warning { border-inline-start-color: #c88a00; background: #fdf6e6; }
+div.admonition.caution { border-inline-start-color: #c0392b; background: #fbeeec; }
+/* the notice under the title */
+.notice { font-style: italic; }

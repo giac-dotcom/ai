@@ -1,0 +1,28 @@
+{
+  "about": "Length in characters relative to English (spec 15.2). Factor of a pair = f(result) / f(source), 1 in the same language. Used by the check of the summary level (spec 9.2) and by the estimate (spec 12.3). A language without an entry takes the factor of \"other\" (to tune, spec 16). chars_per_token: characters of the HTML of a chapter per token, by the prevailing script of its text (spec 12.3); a script without an entry takes \"other\" (to tune, spec 16).",
+  "factors": {
+    "en": 1.00,
+    "it": 1.18,
+    "es": 1.19,
+    "fr": 1.19,
+    "de": 1.17,
+    "pt": 1.09,
+    "ru": 1.09,
+    "ar": 0.88,
+    "zh": 0.33,
+    "ja": 0.43,
+    "ko": 0.50
+  },
+  "other": 1.10,
+  "chars_per_token": {
+    "scripts": {
+      "latin": 3.5,
+      "cyrillic": 2.5,
+      "greek": 2.5,
+      "arabic": 2.5,
+      "hebrew": 2.5,
+      "cjk": 1.0
+    },
+    "other": 2.5
+  }
+}

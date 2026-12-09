@@ -1,0 +1,20 @@
+{
+  "about": "References to page numbers of the source, per source language (spec 9.6). Python regular expressions, matched case-insensitively on the text of the chapters outside code and formulas; the expressions of one language are tried as one alternation, in this order, so the longer forms come first. A language without an entry is not counted.",
+  "patterns": {
+    "en": ["\\bpages?\\s+\\d+(?:\\s*(?:-|–|—|to|and)\\s*\\d+)?", "\\bpp\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bp\\.\\s*\\d+"],
+    "it": ["\\bpagin[ae]\\s+\\d+(?:\\s*(?:-|–|—|e)\\s*\\d+)?", "\\bpagg?\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bpp\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bp\\.\\s*\\d+"],
+    "fr": ["\\bpages?\\s+\\d+(?:\\s*(?:-|–|—|à|et)\\s*\\d+)?", "\\bpp\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bp\\.\\s*\\d+"],
+    "de": ["\\bSeiten?\\s+\\d+(?:\\s*(?:-|–|—|bis|und)\\s*\\d+)?", "\\bS\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?(?:\\s*ff?\\.)?"],
+    "es": ["\\bpáginas?\\s+\\d+(?:\\s*(?:-|–|—|a|y)\\s*\\d+)?", "\\bpágs?\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bpp\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bp\\.\\s*\\d+"],
+    "pt": ["\\bpáginas?\\s+\\d+(?:\\s*(?:-|–|—|a|e)\\s*\\d+)?", "\\bpágs?\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bpp\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bp\\.\\s*\\d+"],
+    "nl": ["\\bpagina'?s?\\s+\\d+(?:\\s*(?:-|–|—|tot|en)\\s*\\d+)?", "\\bblz\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bp\\.\\s*\\d+"],
+    "sv": ["\\bsid(?:an|orna)?\\s+\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bs\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "pl": ["\\bstron(?:a|ie|ę|y|ach)\\s+\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bstr\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bs\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "ru": ["\\bстраниц(?:а|е|у|ы|ах)\\s+\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bстр\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bс\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "tr": ["\\bsayfa\\s+\\d+(?:\\s*[-–—]\\s*\\d+)?", "\\bs\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "ar": ["(?:الصفحة|صفحة|الصفحات|صفحات)\\s+\\d+(?:\\s*[-–—]\\s*\\d+)?", "(?<!\\w)ص\\s*\\.?\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "ja": ["\\d+\\s*(?:[-–—〜~]\\s*\\d+\\s*)?(?:ページ|頁)", "第\\s*\\d+\\s*頁", "\\bpp?\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "zh": ["第\\s*\\d+\\s*(?:[-–—至到]\\s*\\d+\\s*)?[页頁]", "\\d+\\s*[页頁]", "\\bpp?\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"],
+    "ko": ["\\d+\\s*(?:[-–—~]\\s*\\d+\\s*)?(?:쪽|페이지)", "\\bpp?\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?"]
+  }
+}

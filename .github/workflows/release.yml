@@ -1,0 +1,79 @@
+# Builds and checks the ZIP of document-translator when a tag vX.Y.Z is pushed, then
+# publishes it in a GitHub Release. The checks are those of tools/build_skill_zip.py
+# (also run locally before pushing the tag); nothing is published if one fails.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      SKILL_DIR: skills/document-translator
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and check the ZIP
+        run: python3 tools/build_skill_zip.py --tag "$GITHUB_REF_NAME" --skill-dir "$SKILL_DIR" --out dist
+
+      - name: Check the version in CHANGELOG.md and marketplace.json
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, sys
+          version = os.environ["GITHUB_REF_NAME"][1:]
+          failed = []
+          changelog = open("CHANGELOG.md", encoding="utf-8").read()
+          if not re.search(r"^## \[" + re.escape(version) + r"\]", changelog, re.M):
+              failed.append(f"CHANGELOG.md has no section ## [{version}]")
+          market = json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))
+          entry = next((p for p in market["plugins"] if p["name"] == "document-translator"), None)
+          if entry is None or entry.get("version") != version:
+              failed.append(f"the document-translator entry of marketplace.json is not at version {version}")
+          for line in failed:
+              print(f"FAILED: {line}")
+          sys.exit(1 if failed else 0)
+          EOF
+
+      - name: Write the release notes
+        run: |
+          python3 - <<'EOF'
+          import json, os, pathlib, re
+          version = os.environ["GITHUB_REF_NAME"][1:]
+          skill = pathlib.Path(os.environ["SKILL_DIR"])
+          changelog = open("CHANGELOG.md", encoding="utf-8").read()
+          section = re.search(r"^## \[" + re.escape(version) + r"\][^\n]*\n(.*?)(?=^## \[|\Z)",
+                              changelog, re.M | re.S).group(1)
+          # the link references at the end of the file are not part of the section
+          section = re.sub(r"^\[[^\]]+\]: \S+\n?", "", section, flags=re.M).strip()
+          out = [section, "", "## Pinned dependencies", "",
+                 "Installed on first use into the cache of the skill, never bundled.", ""]
+          for req in sorted((skill / "requirements").glob("*.txt")):
+              pins = [l.strip() for l in req.read_text(encoding="utf-8").splitlines()
+                      if l.strip() and not l.lstrip().startswith("#")]
+              out.append(f"- `{req.stem}` group: " + ", ".join(f"`{p}`" for p in pins))
+          fonts = json.loads((skill / "data" / "fonts.json").read_text(encoding="utf-8"))
+          out += ["", "## Fonts", "",
+                  f"Downloaded only for a PDF result in a non-Latin script, from google/fonts at "
+                  f"commit `{fonts['commit']}` (or the PyPI wheel holding the same file), and "
+                  f"accepted only with this sha256. License: {fonts['license']}.", "",
+                  "| Family | File | Size | sha256 |", "|---|---|---|---|"]
+          for f in fonts["fonts"]:
+              out.append(f"| {f['family']} | `{f['file']}` | {f['size'] / 1e6:.2f} MB | `{f['sha256']}` |")
+          pathlib.Path("dist/release-notes.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+          EOF
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/document-translator-${GITHUB_REF_NAME#v}.zip" \
+            --title "document-translator $GITHUB_REF_NAME" --notes-file dist/release-notes.md

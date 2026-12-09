@@ -1,0 +1,4 @@
+# Typst 0.15.2 (typst-assets 0.15.1), fixed as a pair with pandoc 3.9 (spec §11.2, §15.3);
+# fontTools for the scripts and the coverage of the fonts (spec §10.8), loose constraint
+typst==0.15.2
+fonttools

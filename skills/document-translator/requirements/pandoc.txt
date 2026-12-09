@@ -1,0 +1,2 @@
+# pandoc 3.9, fixed as a pair with typst (spec §11.2, §15.3)
+pypandoc-binary==1.17

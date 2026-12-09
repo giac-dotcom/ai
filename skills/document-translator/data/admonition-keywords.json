@@ -1,0 +1,270 @@
+{
+  "about": "Admonition keywords (spec 5.2, 16): a heading of a PDF whose text is only one of these words, with or without a colon, becomes an admonition div of the class, holding the block that follows. Every language is tried, since extract runs before the source language is known. Lower case, compared case-insensitively; each word belongs to one class. No plurals in English: a chapter titled \"Notes\" stays a heading.",
+  "classes": {
+    "note": {
+      "en": [
+        "note",
+        "nb",
+        "n.b."
+      ],
+      "it": [
+        "nota",
+        "note"
+      ],
+      "fr": [
+        "remarque",
+        "note"
+      ],
+      "de": [
+        "hinweis",
+        "anmerkung",
+        "notiz"
+      ],
+      "es": [
+        "nota"
+      ],
+      "pt": [
+        "nota",
+        "observação"
+      ],
+      "nl": [
+        "opmerking",
+        "notitie"
+      ],
+      "sv": [
+        "obs",
+        "anmärkning"
+      ],
+      "pl": [
+        "uwaga",
+        "notatka"
+      ],
+      "ru": [
+        "примечание",
+        "заметка"
+      ],
+      "tr": [
+        "not"
+      ],
+      "ar": [
+        "ملاحظة"
+      ],
+      "ja": [
+        "注",
+        "注記",
+        "メモ"
+      ],
+      "zh": [
+        "注",
+        "备注",
+        "注释",
+        "註"
+      ],
+      "ko": [
+        "참고",
+        "노트"
+      ]
+    },
+    "tip": {
+      "en": [
+        "tip",
+        "hint"
+      ],
+      "it": [
+        "suggerimento",
+        "consiglio"
+      ],
+      "fr": [
+        "astuce",
+        "conseil"
+      ],
+      "de": [
+        "tipp"
+      ],
+      "es": [
+        "consejo",
+        "sugerencia"
+      ],
+      "pt": [
+        "dica"
+      ],
+      "nl": [
+        "tip"
+      ],
+      "sv": [
+        "tips"
+      ],
+      "pl": [
+        "wskazówka"
+      ],
+      "ru": [
+        "совет"
+      ],
+      "tr": [
+        "ipucu"
+      ],
+      "ar": [
+        "نصيحة",
+        "تلميح"
+      ],
+      "ja": [
+        "ヒント"
+      ],
+      "zh": [
+        "提示"
+      ],
+      "ko": [
+        "팁"
+      ]
+    },
+    "warning": {
+      "en": [
+        "warning"
+      ],
+      "it": [
+        "avvertenza"
+      ],
+      "fr": [
+        "avertissement"
+      ],
+      "de": [
+        "warnung"
+      ],
+      "es": [
+        "advertencia"
+      ],
+      "pt": [
+        "aviso",
+        "advertência"
+      ],
+      "nl": [
+        "waarschuwing"
+      ],
+      "sv": [
+        "varning"
+      ],
+      "pl": [
+        "ostrzeżenie"
+      ],
+      "ru": [
+        "предупреждение"
+      ],
+      "tr": [
+        "uyarı"
+      ],
+      "ar": [
+        "تحذير"
+      ],
+      "ja": [
+        "警告"
+      ],
+      "zh": [
+        "警告"
+      ],
+      "ko": [
+        "경고"
+      ]
+    },
+    "important": {
+      "en": [
+        "important"
+      ],
+      "it": [
+        "importante"
+      ],
+      "fr": [
+        "important"
+      ],
+      "de": [
+        "wichtig"
+      ],
+      "es": [
+        "importante"
+      ],
+      "pt": [
+        "importante"
+      ],
+      "nl": [
+        "belangrijk"
+      ],
+      "sv": [
+        "viktigt"
+      ],
+      "pl": [
+        "ważne"
+      ],
+      "ru": [
+        "важно"
+      ],
+      "tr": [
+        "önemli"
+      ],
+      "ar": [
+        "مهم"
+      ],
+      "ja": [
+        "重要"
+      ],
+      "zh": [
+        "重要"
+      ],
+      "ko": [
+        "중요"
+      ]
+    },
+    "caution": {
+      "en": [
+        "caution"
+      ],
+      "it": [
+        "attenzione",
+        "cautela"
+      ],
+      "fr": [
+        "attention"
+      ],
+      "de": [
+        "vorsicht",
+        "achtung"
+      ],
+      "es": [
+        "precaución",
+        "cuidado"
+      ],
+      "pt": [
+        "cuidado",
+        "atenção"
+      ],
+      "nl": [
+        "let op",
+        "voorzichtig"
+      ],
+      "sv": [
+        "försiktighet"
+      ],
+      "pl": [
+        "przestroga"
+      ],
+      "ru": [
+        "внимание",
+        "осторожно"
+      ],
+      "tr": [
+        "dikkat"
+      ],
+      "ar": [
+        "تنبيه"
+      ],
+      "ja": [
+        "注意"
+      ],
+      "zh": [
+        "注意",
+        "小心"
+      ],
+      "ko": [
+        "주의"
+      ]
+    }
+  }
+}

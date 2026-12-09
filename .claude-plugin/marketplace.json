@@ -1,0 +1,24 @@
+{
+  "name": "giac-dotcom-ai",
+  "description": "Agent Skills by giac-dotcom, one plugin per skill.",
+  "owner": {
+    "name": "Giacomo Perreca",
+    "url": "https://github.com/giac-dotcom"
+  },
+  "plugins": [
+    {
+      "name": "document-translator",
+      "source": "./",
+      "skills": ["./skills/document-translator"],
+      "description": "Translate a whole document (PDF, DOCX, EPUB, HTML, Markdown) into another language, or write an extended summary that keeps its structure, and produce the result as PDF, EPUB, DOCX, HTML or Markdown.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Giacomo Perreca"
+      },
+      "homepage": "https://github.com/giac-dotcom/ai",
+      "repository": "https://github.com/giac-dotcom/ai",
+      "license": "MIT",
+      "keywords": ["translation", "summary", "documents", "pdf", "epub", "docx", "pandoc", "typst"]
+    }
+  ]
+}
