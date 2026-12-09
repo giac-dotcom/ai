@@ -43,7 +43,7 @@ The skill needs an agent that supports Agent Skills and can run `python3` 3.10 o
 | Claude Code | tested | parallel chapters with subagents, or one at a time; persistent disk |
 | Codex (local, ChatGPT desktop app) | should work | subagents only when you ask for them explicitly, otherwise one chapter at a time; persistent disk |
 | Antigravity CLI | should work | parallel chapters with subagents; persistent disk |
-| claude.ai (with code execution) | should work | one chapter at a time; the disk does not persist, so a resume archive is offered for download after every chapter |
+| claude.ai (with code execution) | tested | one chapter at a time; the disk does not persist, so a resume archive is offered for download after every chapter |
 | claude.ai Enterprise without network | should work | one chapter at a time with the resume archive; reduced PDF extraction and the pandoc of the system (3.1 or newer), as nothing can be downloaded; a PDF result needs Typst, which cannot be downloaded either |
 | ChatGPT Work | should work | subagents; the network is limited to an allowlist, so tools that cannot be downloaded fall back as above |
 | Gemini app | not supported | cannot run the scripts of the skill |
