@@ -46,10 +46,10 @@ The skill needs an agent that supports Agent Skills and can run `python3` 3.10 o
 | claude.ai (with code execution) | tested | one chapter at a time; the disk does not persist, so a resume archive is offered for download after every chapter |
 | claude.ai Enterprise without network | should work | one chapter at a time with the resume archive; reduced PDF extraction and the pandoc of the system (3.1 or newer), as nothing can be downloaded; a PDF result needs Typst, which cannot be downloaded either |
 | ChatGPT Work | should work | subagents; the network is limited to an allowlist, so tools that cannot be downloaded fall back as above |
-| Gemini app | not supported | cannot run the scripts of the skill |
-| ChatGPT Chat | not supported | cannot run the scripts of the skill |
+| Gemini app | not tested | running scripts there is not documented; the skill needs `python3` 3.10+ and pandoc, and stops with a message if it cannot run them |
+| ChatGPT Chat | not tested | same as above |
 
-"tested" means tried for real on this release; "should work" means expected to work, not tried yet.
+"tested" means tried for real on this release; "should work" means expected to work, not tried yet; "not tested" means not tried, and nothing documented says it can work.
 
 ### Installation
 
